@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Metadata for character encoding and mobile responsiveness -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+
+  <!-- Link our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Load JavaScript after the HTML is parsed (defer) -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Page wrapper that centers the calculator vertically and horizontally -->
+  <div class="page">
+    <!-- Main calculator card -->
+    <main class="calculator" aria-label="Calculator">
+      <!-- Dual-line display section -->
+      <section class="display" aria-label="Calculator display">
+        <!-- Top line: shows the expression being typed or just evaluated -->
+        <div
+          id="expression"
+          class="display__expression"
+          aria-label="Current expression"
+        ></div>
+
+        <!-- Bottom line: shows the live preview or final result -->
+        <div
+          id="result"
+          class="display__result"
+          aria-live="polite"
+          aria-atomic="true"
+        >0</div>
+      </section>
+
+      <!-- Keypad grid: 4 columns × 5 rows -->
+      <section class="keypad" aria-label="Calculator keypad">
+        <!-- Row 1: Utility controls and division -->
+        <button
+          type="button"
+          class="btn btn--utility btn--clear"
+          data-type="action"
+          data-value="clear"
+          aria-label="All clear"
+        >AC</button>
+        <button
+          type="button"
+          class="btn btn--utility"
+          data-type="action"
+          data-value="delete"
+          aria-label="Delete last character"
+        >DEL</button>
+        <button
+          type="button"
+          class="btn btn--utility"
+          data-type="action"
+          data-value="percent"
+          aria-label="Percent"
+        >%</button>
+        <button
+          type="button"
+          class="btn btn--operator"
+          data-type="operator"
+          data-value="/"
+          aria-label="Divide"
+        >÷</button>
+
+        <!-- Row 2: 7, 8, 9, multiply -->
+        <button type="button" class="btn btn--number" data-type="digit" data-value="7">7</button>
+        <button type="button" class="btn btn--number" data-type="digit" data-value="8">8</button>
+        <button type="button" class="btn btn--number" data-type="digit" data-value="9">9</button>
+        <button
+          type="button"
+          class="btn btn--operator"
+          data-type="operator"
+          data-value="*"
+          aria-label="Multiply"
+        >×</button>
+
+        <!-- Row 3: 4, 5, 6, subtract -->
+        <button type="button" class="btn btn--number" data-type="digit" data-value="4">4</button>
+        <button type="button" class="btn btn--number" data-type="digit" data-value="5">5</button>
+        <button type="button" class="btn btn--number" data-type="digit" data-value="6">6</button>
+        <button
+          type="button"
+          class="btn btn--operator"
+          data-type="operator"
+          data-value="-"
+          aria-label="Subtract"
+        >-</button>
+
+        <!-- Row 4: 1, 2, 3, add -->
+        <button type="button" class="btn btn--number" data-type="digit" data-value="1">1</button>
+        <button type="button" class="btn btn--number" data-type="digit" data-value="2">2</button>
+        <button type="button" class="btn btn--number" data-type="digit" data-value="3">3</button>
+        <button
+          type="button"
+          class="btn btn--operator"
+          data-type="operator"
+          data-value="+"
+          aria-label="Add"
+        >+</button>
+
+        <!-- Row 5: Wide 0 button, decimal point, equals -->
+        <button
+          type="button"
+          class="btn btn--number btn--zero"
+          data-type="digit"
+          data-value="0"
+        >0</button>
+        <button
+          type="button"
+          class="btn btn--number"
+          data-type="decimal"
+          data-value="."
+          aria-label="Decimal point"
+        >.</button>
+        <button
+          type="button"
+          class="btn btn--equals"
+          data-type="action"
+          data-value="equals"
+          aria-label="Equals"
+        >=</button>
+      </section>
+    </main>
+
+    <!-- Subtle shortcut guide shown beneath the calculator -->
+    <p class="hint" aria-hidden="true">
+      Keyboard: 0–9 · + - * / · % · Enter · Backspace · Esc
+    </p>
+  </div>
+</body>
+</html>
